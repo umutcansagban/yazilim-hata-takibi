@@ -7,11 +7,11 @@
 
 # <Proje adı>
 
-![Testler](https://github.com/<kullanici>/<repo>/actions/workflows/test.yml/badge.svg)
+![Testler](https://github.com/umutcansagban/yazilim-hata-takibi/actions/workflows/test.yml/badge.svg)
 
 <İki üç cümle: bu uygulama ne yapar, kimin işine yarar?>
 
-**Alan:** <seçtiğiniz alan> · **Geliştiren:** <adınız ya da GitHub kullanıcı adınız>
+**Alan:** Yazılım-Hata-Takibi · **Geliştiren:** Umut Can ŞAĞBAN
 
 İleri Programlama I (C# · .NET 10) dersinin dönem projesi olarak geliştirildi.
 
