@@ -5,7 +5,7 @@
   değiştirin; rozet testlerinizin son durumunu gösterir.
 -->
 
-# <Proje adı>
+# Yazılım-Hata-Takibi
 
 ![Testler](https://github.com/umutcansagban/yazilim-hata-takibi/actions/workflows/test.yml/badge.svg)
 
