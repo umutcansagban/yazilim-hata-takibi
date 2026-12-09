@@ -33,6 +33,11 @@ builder.Services.AddSingleton(typeof(IDepo<>), typeof(JsonDepo<>));
 
 // TODO: Kendi servislerinizi burada kaydedin. Örnek:
 // builder.Services.AddSingleton<RezervasyonServisi>();
+builder.Services.Configure<HataYonetimiAyarlari>(
+builder.Configuration.GetSection(HataYonetimiAyarlari.BolumAdi));
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<GelistiriciServisi>();
+builder.Services.AddSingleton<HataServisi>();
 
 builder.Services.AddSingleton<Menu>();
 
