@@ -9,9 +9,9 @@
 
 ![Testler](https://github.com/umutcansagban/yazilim-hata-takibi/actions/workflows/test.yml/badge.svg)
 
-<İki üç cümle: bu uygulama ne yapar, kimin işine yarar?>
+Yazılım projelerindeki hataları (bug) kayıt altına alan, hata türüne (`Derleme`, `Runtime`, `Mantik`) ve önem derecesine göre önceliklendirip geliştiricilere atayan katmanlı bir konsol uygulamasıdır. Hataların yaşam döngüsü boyunca durum geçişlerini iş kurallarıyla denetler, kritik hata veya kapasite dolumu durumlarında olay tabanlı uyarı üretir ve ekip iş yükü ile çözüm süresi raporları sunar.
 
-**Alan:** Yazılım-Hata-Takibi · **Geliştiren:** Umut Can ŞAĞBAN
+**Alan:** Yazılım Hata (Bug) Takibi · **Geliştiren:** Umut Can ŞAĞBAN
 
 İleri Programlama I (C# · .NET 10) dersinin dönem projesi olarak geliştirildi.
 
@@ -31,7 +31,23 @@ dotnet test
 
 ## Örnek kullanım
 
-<Uygulamanın bir çalıştırmasının konsol çıktısını buraya yapıştırın.>
+=== Yazılım Hata Takip Sistemi ===
+1. Geliştirici Ekle
+2. Yeni Hata Kaydı Aç
+3. Hataya Geliştirici Ata
+4. Hata Durumu Güncelle
+5. Öncelikli Bekleyen Hatalar (LINQ)
+6. Geliştirici İş Yükü Raporu (LINQ)
+7. Hata Türü Dağılımı ve Çözüm Süresi Özeti (LINQ)
+0. Çıkış
+
+Seçiminiz: 2
+Başlık: NullReferenceException - Sipariş servisi
+Açıklama: Sepet boşken ödeme adımında nesne başvurusu hatası oluşuyor
+Tür (0: Derleme, 1: Runtime, 2: Mantik): 1
+Önem (0: Dusuk, 1: Orta, 2: Yuksek, 3: Kritik): 3
+
+[UYARI] Kritik seviyede yeni bir hata açıldı! Öncelik otomatik 'Acil' olarak atandı.
 
 ```
 <konsol çıktısı>
