@@ -38,6 +38,7 @@ builder.Configuration.GetSection(HataYonetimiAyarlari.BolumAdi));
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<GelistiriciServisi>();
 builder.Services.AddSingleton<HataServisi>();
+builder.Services.AddSingleton<RaporServisi>();
 
 builder.Services.AddSingleton<Menu>();
 
