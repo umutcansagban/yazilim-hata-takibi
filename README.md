@@ -43,9 +43,9 @@ dotnet test
 0) Çıkış
 Seçiminiz: 3
 
-Başlık: Actions Hatasi
-Açıklama: Github Actions Hatasi
-Tür (0: Derleme, 1: Runtime, 2: Mantik): 0
+Başlık: Actions Hatasi<br>
+Açıklama: Github Actions Hatasi<br>
+Tür (0: Derleme, 1: Runtime, 2: Mantik): 0<br>
 Önem (0: Dusuk, 1: Orta, 2: Yuksek, 3: Kritik): 3
 
 ```
