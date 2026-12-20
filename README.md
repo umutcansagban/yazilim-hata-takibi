@@ -32,38 +32,43 @@ dotnet test
 ## Örnek kullanım
 
 === Yazılım Hata Takip Sistemi ===
-1. Geliştirici Ekle
-2. Yeni Hata Kaydı Aç
-3. Hataya Geliştirici Ata
-4. Hata Durumu Güncelle
-5. Öncelikli Bekleyen Hatalar (LINQ)
-6. Geliştirici İş Yükü Raporu (LINQ)
-7. Hata Türü Dağılımı ve Çözüm Süresi Özeti (LINQ)
-0. Çıkış
+1) Geliştirici Ekle
+2) Geliştiricileri Listele
+3) Yeni Hata Kaydı Aç
+4) Hataya Geliştirici Ata
+5) Hata Durumu Güncelle
+6) Rapor: Öncelikli Bekleyen Hatalar
+7) Rapor: Geliştirici İş Yükü
+8) Rapor: Hata Türü Dağılımı & Çözüm Süresi
+0) Çıkış
+Seçiminiz: 3
 
-Seçiminiz: 2
-Başlık: NullReferenceException - Sipariş servisi
-Açıklama: Sepet boşken ödeme adımında nesne başvurusu hatası oluşuyor
-Tür (0: Derleme, 1: Runtime, 2: Mantik): 1
+Başlık: Actions Hatasi
+Açıklama: Github Actions Hatasi
+Tür (0: Derleme, 1: Runtime, 2: Mantik): 0
 Önem (0: Dusuk, 1: Orta, 2: Yuksek, 3: Kritik): 3
 
-[UYARI] Kritik seviyede yeni bir hata açıldı! Öncelik otomatik 'Acil' olarak atandı.
-
 ```
-<konsol çıktısı>
+info: Altyapi.JsonDepo[0] veri\HataKaydi.json henüz yok; boş liste dönülüyor
+info: Altyapi.JsonDepo[0] 1 kayıt veri\HataKaydi.json dosyasına yazıldı
+info: Cekirdek.HataServisi[0] Hata açıldı: 670e49cf-e8d4-4dcf-b3e5-2859ea4450c7 - Actions Hatasi [Acil]
+
+[UYARI - OLAY] Kritik seviyede hata açıldı: 'Actions Hatasi' (Öncelik: Acil)
+Hata kaydı açıldı: 670e49cf-e8d4-4dcf-b3e5-2859ea4450c7 | Öncelik: Acil | Durum: Acik
 ```
 
 ## Mimari
 
 | Proje | Sorumluluk |
 | ----- | ---------- |
-| `src/Cekirdek` | <Kayıtlarınız, servisleriniz, olaylarınız> |
-| `src/Altyapi` | JSON dosya deposu <ve eklediğiniz başka şeyler> |
-| `src/Uygulama` | Konsol menüsü, DI kayıtları, `appsettings.json` |
-| `tests/Testler` | xUnit testleri |
+| `src/Cekirdek` | `HataKaydi`, `Gelistirici` ve `rapor record` modelleri; `HataKurallari` desen eşleme kuralları; `HataServisi`, `GelistiriciServisi`, `RaporServisi` ve `KritikHataAcildi` / `GelistiriciKapasitesiDoldu` olayları |
+| `src/Altyapi` | `IDepo<T>` arayüzünün JSON dosya tabanlı gerçekleştirmesi (`JsonDepo<T>`) |
+| `src/Uygulama` | Konsol menüsü (`Menu`), Generic Host DI kayıtları (`Program.cs`) ve `appsettings.json` yapılandırması |
+| `tests/Testler` | xUnit birim testleri (`BellekDepo<T>` ve `SahteSaat` ile servis ve rapor testleri) |
 
-<Bir iki paragraf: hangi servis neyi yapıyor, başarısızlıkları nasıl
-ele aldınız (istisna, Try kalıbı, Sonuc<T>), neden?>
+Uygulamada sorumluluklar servis bazında ayrılmıştır: `GelistiriciServisi` ekip üyelerinin kaydını ve mükerrer kayıt kontrolünü yürütürken, `HataServisi` hata açma, `appsettings.json` üzerinden okunan aktif hata kapasite sınırına göre geliştirici atama ve durum geçişlerini yönetir. `RaporServisi` ise verileri değiştirmeden LINQ (`GroupBy, Where, OrderByDescending, Average`) kullanarak öncelik sıralaması, geliştirici iş yükü, tür dağılımı ve ortalama çözüm süresi raporlarını üretir.
+
+Hata yönetiminde programcı hatası ile olağan iş kuralı ihlalleri birbirinden ayrılmıştır. Geçersiz kimlik veya boş nesne referansı gibi programlama hatalarında kurucu metotlar koruma cümleleriyle (`ArgumentException`, `ArgumentNullException`) istisna fırlatır. Kapasite dolumu, pasif geliştiriciye atama veya Acik durumundaki bir hatayı doğrudan Cozuldu yapma gibi beklenen iş kuralı başarısızlıklarında ise istisna fırlatmak yerine `Sonuc<T>` (`Basarili<T>` / `Hatali<T>`) kalıbı döndürülerek akışın güvenli biçimde yönetilmesi sağlanmıştır.
 
 ## Yapay zekâ kullanımı
 
