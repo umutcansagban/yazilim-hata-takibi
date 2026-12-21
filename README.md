@@ -40,7 +40,7 @@ dotnet test
 6) Rapor: Öncelikli Bekleyen Hatalar
 7) Rapor: Geliştirici İş Yükü
 8) Rapor: Hata Türü Dağılımı & Çözüm Süresi
-0) Çıkış
+0) Çıkış <br>
 Seçiminiz: 3
 
 Başlık: Actions Hatasi<br>
