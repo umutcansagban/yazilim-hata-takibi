@@ -39,6 +39,8 @@ builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<GelistiriciServisi>();
 builder.Services.AddSingleton<HataServisi>();
 builder.Services.AddSingleton<RaporServisi>();
+builder.Services.AddSingleton<BildirimKuyrugu>();
+builder.Services.AddHostedService<BildirimIsleyicisi>();
 
 builder.Services.AddSingleton<Menu>();
 
@@ -52,4 +54,6 @@ Console.CancelKeyPress += (_, e) =>
     iptal.Cancel();
 };
 
+await host.StartAsync(iptal.Token);
 await host.Services.GetRequiredService<Menu>().CalistirAsync(iptal.Token);
+await host.StopAsync();

@@ -19,6 +19,7 @@ public sealed class Menu(
     GelistiriciServisi gelistiriciler,
     HataServisi hatalar,
     RaporServisi raporlar,
+    BildirimKuyrugu bildirimKuyrugu,
     ILogger<Menu> gunluk)
 {
     public async Task CalistirAsync(CancellationToken iptal)
@@ -92,9 +93,10 @@ public sealed class Menu(
         gunluk.LogInformation("Uygulama kapanıyor");
     }
 
-    private static void KritikHataUyarisiYaz(HataKaydi hata)
+    private void KritikHataUyarisiYaz(HataKaydi hata)
     {
         Console.WriteLine($"\n[UYARI - OLAY] Kritik seviyede hata açıldı: '{hata.Baslik}' (Öncelik: {hata.Oncelik})");
+        bildirimKuyrugu.Ekle(new HataBildirimi(hata.Id, hata.Baslik, hata.Oncelik, hata.OlusturmaTarihi));
     }
 
     private static void KapasiteUyarisiYaz(Gelistirici gelistirici, int aktifSayi)
